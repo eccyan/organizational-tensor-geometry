@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daisuke Sato · Independent Researcher" />
+  <title>Tensor Geometry of Organizational Coordination: Incentive Misalignment, Higher-Order Complementarity, and the Cost of Synchronization</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="site-links"><a href="https://github.com/eccyan/organizational-tensor-geometry">GitHub repository</a><a href="paper.md">Manuscript source</a><a href="code/check_examples.py">Verification code</a><a href="CHANGELOG.md">Revision history</a><a href="LICENSE.md">Licenses</a></div>
+<header id="title-block-header">
+<h1 class="title">Tensor Geometry of Organizational Coordination:
+Incentive Misalignment, Higher-Order Complementarity, and the Cost of
+Synchronization</h1>
+<p class="author">Daisuke Sato · Independent Researcher</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#abstract" id="toc-abstract">Abstract</a></li>
+<li><a href="#introduction" id="toc-introduction">1.
+Introduction</a></li>
+<li><a href="#related-literature-and-positioning"
+id="toc-related-literature-and-positioning">2. Related literature and
+positioning</a></li>
+<li><a href="#organizational-model" id="toc-organizational-model">3.
+Organizational model</a>
+<ul>
+<li><a href="#actions-organizational-value-and-incentives"
+id="toc-actions-organizational-value-and-incentives">3.1 Actions,
+organizational value, and incentives</a></li>
+<li><a href="#the-incentive-gap-vector"
+id="toc-the-incentive-gap-vector">3.2 The incentive-gap vector</a></li>
+<li><a href="#observation-tensors-and-the-outcome-gap"
+id="toc-observation-tensors-and-the-outcome-gap">3.3 Observation tensors
+and the outcome gap</a></li>
+</ul></li>
+<li><a href="#when-are-low-order-indicators-sufficient"
+id="toc-when-are-low-order-indicators-sufficient">4. When are low-order
+indicators sufficient?</a>
+<ul>
+<li><a
+href="#a-counterexample-identical-local-kpis-different-organizational-outcomes"
+id="toc-a-counterexample-identical-local-kpis-different-organizational-outcomes">4.1
+A counterexample: identical local KPIs, different organizational
+outcomes</a></li>
+<li><a href="#a-unique-representation-of-higher-order-value"
+id="toc-a-unique-representation-of-higher-order-value">4.2 A unique
+representation of higher-order value</a></li>
+<li><a href="#proposition-1-identification-from-low-order-marginals"
+id="toc-proposition-1-identification-from-low-order-marginals">4.3
+Proposition 1: identification from low-order marginals</a></li>
+<li><a href="#a-three-unit-example" id="toc-a-three-unit-example">4.4 A
+three-unit example</a></li>
+</ul></li>
+<li><a href="#measuring-ambiguity-in-an-evaluation-system"
+id="toc-measuring-ambiguity-in-an-evaluation-system">5. Measuring
+ambiguity in an evaluation system</a>
+<ul>
+<li><a href="#sharp-identified-intervals"
+id="toc-sharp-identified-intervals">5.1 Sharp identified
+intervals</a></li>
+<li><a
+href="#when-is-a-set-of-indicators-sufficient-under-workflow-constraints"
+id="toc-when-is-a-set-of-indicators-sufficient-under-workflow-constraints">5.2
+When is a set of indicators sufficient under workflow
+constraints?</a></li>
+<li><a href="#a-worst-case-yardstick-for-metric-selection"
+id="toc-a-worst-case-yardstick-for-metric-selection">5.3 A worst-case
+yardstick for metric selection</a></li>
+<li><a href="#process-constraints-may-eliminate-a-metric"
+id="toc-process-constraints-may-eliminate-a-metric">5.4 Process
+constraints may eliminate a metric</a></li>
+</ul></li>
+<li><a href="#the-geometry-and-cost-of-synchronization"
+id="toc-the-geometry-and-cost-of-synchronization">6. The geometry and
+cost of synchronization</a>
+<ul>
+<li><a href="#communication-model" id="toc-communication-model">6.1
+Communication model</a></li>
+<li><a href="#proposition-3-an-information-cut-bound"
+id="toc-proposition-3-an-information-cut-bound">6.2 Proposition 3: an
+information cut bound</a></li>
+<li><a href="#worked-example-a-common-decision-bit"
+id="toc-worked-example-a-common-decision-bit">6.3 Worked example: a
+common decision bit</a></li>
+<li><a href="#bounding-the-improvement-opportunity"
+id="toc-bounding-the-improvement-opportunity">6.4 Bounding the
+improvement opportunity</a></li>
+</ul></li>
+<li><a href="#integrating-incentives-and-organizational-design"
+id="toc-integrating-incentives-and-organizational-design">7. Integrating
+incentives and organizational design</a>
+<ul>
+<li><a href="#aligning-unilateral-incentives"
+id="toc-aligning-unilateral-incentives">7.1 Aligning unilateral
+incentives</a></li>
+<li><a href="#a-joint-design-problem"
+id="toc-a-joint-design-problem">7.2 A joint design problem</a></li>
+</ul></li>
+<li><a href="#empirical-evaluation" id="toc-empirical-evaluation">8.
+Empirical evaluation</a>
+<ul>
+<li><a href="#unit-of-analysis-and-data"
+id="toc-unit-of-analysis-and-data">8.1 Unit of analysis and
+data</a></li>
+<li><a href="#pre-specified-hypotheses"
+id="toc-pre-specified-hypotheses">8.2 Pre-specified hypotheses</a></li>
+<li><a href="#intervention-and-evaluation-design"
+id="toc-intervention-and-evaluation-design">8.3 Intervention and
+evaluation design</a></li>
+</ul></li>
+<li><a href="#limitations-and-research-directions"
+id="toc-limitations-and-research-directions">9. Limitations and research
+directions</a></li>
+<li><a href="#conclusion" id="toc-conclusion">10. Conclusion</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+<li><a href="#appendix-a.-reproducible-synthetic-enumeration"
+id="toc-appendix-a.-reproducible-synthetic-enumeration">Appendix A.
+Reproducible synthetic enumeration</a></li>
+<li><a href="#appendix-b.-research-status"
+id="toc-appendix-b.-research-status">Appendix B. Research
+status</a></li>
+</ul>
+</nav>
+<p><strong>Working paper v0.2</strong> | December 29, 2026</p>
+<p><strong>Daisuke Sato</strong> · Independent Researcher</p>
+<p>Working paper (not peer-reviewed). Manuscript licensed under <a
+href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>;
+separately provided verification code under the MIT License.</p>
+<p><strong>AI assistance disclosure:</strong> The research question
+linking organizational evaluation gaps with tensor-based representations
+originated in a human–AI discussion. ChatGPT assisted in developing the
+mathematical formulation, deriving and checking illustrative
+propositions, reviewing related literature, drafting, and translation.
+The manuscript is a theoretical working paper; independent review of its
+claims and assumptions remains outstanding.</p>
+<h1 id="abstract">Abstract</h1>
+<p>This paper proposes a finite mathematical framework for auditing
+organizational evaluation systems by separating three problems:
+misalignment between local incentives and organizational objectives,
+loss of information when joint outcomes are reduced to performance
+indicators, and the cost of synchronizing the information needed for
+collective decisions. We represent organizational value and the
+distribution of departmental actions as tensors. On the full binary
+state space, expected organizational value is identifiable from all
+marginal distributions of order at most k if and only if its Walsh
+expansion has degree at most k. When only selected indicators are
+available, sharp bounds on value follow from linear programming, and
+their worst-case width equals twice the best uniform approximation error
+of the value function by the observed indicators. Feasible workflow
+constraints can eliminate the need for additional metrics: an ordered
+approval process may render an apparently higher-order outcome
+identifiable from a single existing rate. We then model the organization
+as a weighted communication graph and derive an information-theoretic
+lower bound for error-free synchronization under a fixed-length
+protocol. Finally, we show why aligning unilateral incentives need not
+select the globally efficient outcome and propose a design and empirical
+evaluation procedure for joint metrics and information-sharing
+interventions, including AI-assisted coordination. The results are
+theoretical, and the examples are synthetic. The contribution is a
+diagnostic framework integrating established tools, not a new theorem of
+arithmetic tensor geometry.</p>
+<p><strong>Keywords:</strong> organizational economics; performance
+measurement; complementarity; partial identification; tensor
+representations; communication costs; organizational design; AI
+agents.</p>
+<h1 id="introduction">1. Introduction</h1>
+<p>Firms decompose organizational objectives into departmental
+responsibilities, performance indicators, and incentives. Yet achieving
+the resulting local indicators does not necessarily create
+organizational value. Software development, security assurance, and
+operations may each meet reasonable targets while failing to deliver a
+usable release. The reason is that these activities may have to occur
+for the same case, version, and time window.</p>
+<p>A natural response is to compare vectors of organizational objectives
+and performance weights. This identifies the direction in which an
+evaluation system rewards action. However, such a comparison may miss
+the dependence of organizational value on the combination of actions
+taken by several departments. The question is both informational and
+economic: which information vanishes when a joint process is projected
+onto local metrics, and what does it cost to coordinate the actions that
+the collective objective requires?</p>
+<p>Arithmetic tensor geometry provides a motivating analogy: a placed
+tensor retains correlations across sites, and one studies the
+constraints on transforming and measuring such structures [9]. We do not
+use its number-theoretic product inequalities, its arithmetic preorders,
+or its divisibility arguments. Our “geometry” concerns the finite space
+of action profiles, its observable projections, and a weighted graph of
+permitted communication channels.</p>
+<p>The paper addresses three research questions. (1) Under what
+conditions can expected organizational value be recovered from local or
+low-order performance indicators? (2) If it cannot be recovered, how
+large is the range of values compatible with the indicators, and which
+additional metrics would reduce that range? (3) Given a specified
+collective decision, what lower bound can be placed on the communication
+resources needed to coordinate it? These questions motivate distinct
+diagnostics for incentives, measurement, and coordination rather than a
+single score of organizational health.</p>
+<h1 id="related-literature-and-positioning">2. Related literature and
+positioning</h1>
+<p>Holmström [1] examines moral hazard in teams, and Holmström and
+Milgrom [2] analyze the consequences of allocating incentives across
+multiple tasks. Baker [10] directly studies the discrepancy between the
+measure on which an incentive contract is based and the principal’s
+objective. These contributions motivate our distinction between an
+observed KPI and an agent’s marginal incentive. Milgrom and Roberts [3]
+analyze complementarities among organizational and technological
+choices, providing an economic foundation for considering joint rather
+than isolated actions.</p>
+<p>Radner’s team decision theory [4] and Garicano’s model of knowledge
+organization [5] address distributed information and the costs of its
+acquisition and transmission. These studies motivate treating
+information availability separately from incentives. Network information
+theory [8] and function-computation cut-set bounds [11] provide
+established tools for reasoning about communication limits; our model
+has multiple departmental requirements and explicitly assumes a fixed
+communication schedule rather than claiming an extension of their
+capacity theorems.</p>
+<p>Our statistical formulation builds on Fourier analysis on the Boolean
+cube [12], the study of higher-order dependence in information geometry
+[6], and partial identification [13]. In particular, Hailperin [14] is a
+direct predecessor of sharp linear-programming bounds for probabilities
+of logical events. The low-order identification result below is an
+elementary consequence of the Walsh basis; the linear programs and their
+duality are standard mathematical tools. The baseline-subtracted payoff
+in Section 7 is a weighted potential game [7] related to the difference
+rewards studied by Wolpert and Tumer [15].</p>
+<p>The intended contribution is therefore not the discovery of a new
+Fourier, probability-bound, or network-coding theorem. It is the
+integration of the foregoing tools into a workflow-level audit:
+distinguish incentive misalignment from measurement ambiguity and
+coordination cost, determine which case-level joins are worth
+instrumenting under process constraints, and use the resulting diagnosis
+to design interventions. A systematic review is still needed to
+establish whether an equivalent integrated framework already exists.</p>
+<h1 id="organizational-model">3. Organizational model</h1>
+<h2 id="actions-organizational-value-and-incentives">3.1 Actions,
+organizational value, and incentives</h2>
+<p>Consider n organizational units. Unit i has a finite action space
+A_i. For the principal results let A_i = {−1,+1}, where the two values
+may represent not ready and ready. An action profile a specifies the
+joint state of a single case. The external context s, such as task
+difficulty, regulation, or customer requirements, is held fixed or
+conditioned on in comparisons.</p>
+<p>Let W(a;s) denote organizational value net of the resource cost of
+actions, but excluding communication costs, which are introduced
+separately in Section 6. Comparisons require common value units.
+Non-negotiable quality, safety, or legal requirements may instead be
+represented as constraints on feasible actions; they need not be
+monetized.</p>
+<p>Let R_i(a;s) denote the effective payoff of unit i, including the
+benefits of its evaluation or compensation scheme and its relevant
+private effort costs. A recorded KPI is not the same as a payoff. Unless
+the response to measurement, rewards, and effort costs is known, the
+effective payoff function is an object of estimation rather than a
+direct transcription of an evaluation policy.</p>
+<h2 id="the-incentive-gap-vector">3.2 The incentive-gap vector</h2>
+<p>For fixed actions of the other units, define the unilateral
+difference operator</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mi>i</mi></msub><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>+</mi><mn>1</mn><mo>,</mo><msub><mi>a</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><msub><mi>a</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta_i f(a_{-i})=f(+1,a_{-i})-f(-1,a_{-i}).
+</annotation></semantics></math></p>
+<p><strong>Definition 1 (Local incentive gap).</strong> For
+pre-specified positive conversions α_i between payoff and value units,
+define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>α</mi><mi>i</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>Δ</mi><mi>i</mi></msub><msub><mi>R</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>Δ</mi><mi>i</mi></msub><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+g_i(a_{-i})=\alpha_i^{-1}\Delta_i R_i(a_{-i})-\Delta_i W(a_{-i}).
+</annotation></semantics></math></p>
+<p>A zero gap means that marginal incentives coincide at the stated
+context. Opposite signs of the two differences indicate a direct
+conflict between the locally preferred action and the action that
+improves organizational value.</p>
+<p>For a reference distribution μ over contexts, one may report a
+weighted root-mean-square gap</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi></mrow></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>w</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mi>𝔼</mi><mi>μ</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>g</mi><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>w</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G_{\mathrm{inc}}=\left(\sum_{i=1}^n w_i\,\mathbb{E}_{\mu}[g_i(A_{-i})^2]\right)^{1/2},
+\qquad w_i\ge0,\quad\sum_i w_i=1.
+</annotation></semantics></math></p>
+<p>The conversion factors and weights require sensitivity analysis. If
+payoff and value cannot credibly be expressed in comparable units, the
+rate of sign disagreement is a separate, more defensible measure. These
+measures concern the incentives created by an evaluation system, not
+individual moral character or capability.</p>
+<h2 id="observation-tensors-and-the-outcome-gap">3.3 Observation tensors
+and the outcome gap</h2>
+<p>Let P(a) denote the joint distribution of action profiles across
+cases. It is a nonnegative n-index tensor whose entries sum to one. The
+organizational value function W has the same dimensions. Their inner
+product yields expected value:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔼</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>W</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>W</mi><mo>,</mo><mi>P</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><munder><mo>∑</mo><mi>a</mi></munder><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb{E}_P[W]=\langle W,P\rangle=\sum_a W(a)P(a).
+</annotation></semantics></math></p>
+<p>Each local attainment rate is a first-order marginal of P. The joint
+attainment of two units is a second-order marginal. Marginalization
+projects the complete action distribution onto a smaller set of indices.
+If an evaluation system retains only low-order indicators, it can
+discard dependencies relevant to W.</p>
+<p>Given an agreed and feasible benchmark distribution P*, define the
+descriptive outcome gap by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>W</mi><mo>,</mo><msup><mi>P</mi><mo>*</mo></msup><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G_{\mathrm{out}}=\langle W,P^*-P\rangle.
+</annotation></semantics></math></p>
+<p>A positive value favors the benchmark. Establishing its feasibility
+is a separate task. This gap is not, by itself, the causal effect of
+changing the evaluation system.</p>
+<h1 id="when-are-low-order-indicators-sufficient">4. When are low-order
+indicators sufficient?</h1>
+<h2
+id="a-counterexample-identical-local-kpis-different-organizational-outcomes">4.1
+A counterexample: identical local KPIs, different organizational
+outcomes</h2>
+<p>Suppose 100 equal-value cases require both development completion and
+security approval before release. The two hypothetical organizations
+have the following joint states.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Organization</th>
+<th style="text-align: right;">Both complete</th>
+<th style="text-align: right;">Development only</th>
+<th style="text-align: right;">Security only</th>
+<th style="text-align: right;">Neither</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Both report 50 completions and 50 approvals. Their local evaluation
+vectors are identical. Nevertheless, the organizational release rates
+are 0.5 and 0. If the marginal completion probabilities are p_1 and p_2,
+the joint completion rate q is constrained only by the sharp Fréchet
+bounds</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>p</mi><mn>1</mn></msub><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>q</mi><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><msub><mi>p</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\max(0,p_1+p_2-1)\le q\le\min(p_1,p_2).
+</annotation></semantics></math></p>
+<p>When both marginals are 0.5, the identified interval is [0,0.5]. The
+problem is not that the local indicators are inherently undesirable.
+They simply do not determine the value that depends on their
+conjunction.</p>
+<h2 id="a-unique-representation-of-higher-order-value">4.2 A unique
+representation of higher-order value</h2>
+<p>On the binary cube, define the Walsh character χ_S(a)=∏<em>{i∈S} a_i
+for every subset S of the units, with χ</em>∅=1. Any real-valued W
+admits the unique expansion [12]</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>∑</mo><mrow><mi>S</mi><mo>⊆</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow></munder><mover><mi>W</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>χ</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mover><mi>W</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>n</mi></mrow></msup><munder><mo>∑</mo><mi>a</mi></munder><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>χ</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+W(a)&amp;=\sum_{S\subseteq[n]}\widehat W(S)\chi_S(a),\\
+\widehat W(S)&amp;=2^{-n}\sum_a W(a)\chi_S(a).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Terms of order one involve a single unit; terms of order two or
+higher represent components involving several units that cannot be
+represented by lower-order terms in this basis. Specifically, a
+second-order coefficient is one quarter of the uniform average over the
+remaining binary states of the corresponding mixed finite difference. It
+should not be equated with the conditional interaction at every fixed
+context; higher-order terms may change that conditional interaction’s
+sign.</p>
+<p>Write m_S(P)=E_P[χ_S(A)]. The outcome gap has the exact descriptive
+decomposition</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>S</mi><mo>⊆</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow></munder><mover><mi>W</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>m</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>P</mi><mo>*</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>m</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G_{\mathrm{out}}=\sum_{S\subseteq[n]}\widehat W(S)
+\{m_S(P^*)-m_S(P)\}.
+</annotation></semantics></math></p>
+<p>It separates first-order attainment, pairwise states, and
+higher-order components for a specified value function and basis. This
+is not causal attribution to individual departments.</p>
+<h2 id="proposition-1-identification-from-low-order-marginals">4.3
+Proposition 1: identification from low-order marginals</h2>
+<p><strong>Proposition 1.</strong> Let 0 ≤ k ≤ n. Over all distributions
+on the full binary state space, agreement on all marginal distributions
+of order at most k implies equality of expected value for every pair of
+distributions if and only if</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>W</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">for every </mtext><mspace width="0.333em"></mspace></mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat W(S)=0\quad\text{for every }|S|&gt;k.
+</annotation></semantics></math></p>
+<p><strong>Proof.</strong> Sufficiency follows because moments of order
+≤ k are determined by their corresponding marginals. Taking expectations
+in the Walsh expansion then determines E[W].</p>
+<p>For necessity, suppose |S_0|&gt;k and ŵ(S_0)≠0. Consider</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mo>±</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>n</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>±</mo><msub><mi>χ</mi><msub><mi>S</mi><mn>0</mn></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_\pm(a)=2^{-n}\left(1\pm\chi_{S_0}(a)\right).
+</annotation></semantics></math></p>
+<p>Both are nonnegative distributions with mass one. Every set of at
+most k coordinates omits at least one coordinate of S_0; summation over
+that omitted coordinate cancels the signed term. Hence every marginal of
+order at most k agrees for P_+ and P_−. Yet</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔼</mi><msub><mi>P</mi><mo>+</mo></msub></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>W</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><msub><mi>𝔼</mi><msub><mi>P</mi><mo>−</mo></msub></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>W</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msup><mn>2</mn><mrow><mn>1</mn><mo>−</mo><mi>n</mi></mrow></msup><munder><mo>∑</mo><mi>a</mi></munder><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>χ</mi><msub><mi>S</mi><mn>0</mn></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mover><mi>W</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>S</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb{E}_{P_+}[W]-\mathbb{E}_{P_-}[W]
+=2^{1-n}\sum_a W(a)\chi_{S_0}(a)=2\widehat W(S_0)\ne0.
+</annotation></semantics></math></p>
+<p>This is a contradiction. ∎</p>
+<p>This proposition is a diagnostic about possible distributions, not a
+prediction about any particular firm. Feasible workflow constraints may
+allow much simpler identification, as shown in Section 5.4.</p>
+<h2 id="a-three-unit-example">4.4 A three-unit example</h2>
+<p>Let a_1, a_2, a_3 represent the readiness of development, security,
+and operations. The release has unit value only if all three are
+ready:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>a</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>8</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+W(a)=\frac{(1+a_1)(1+a_2)(1+a_3)}{8}.
+</annotation></semantics></math></p>
+<p>The distribution P_+ is uniform on the four states with a_1a_2a_3=+1;
+P_− is uniform on the remaining four states. They agree on every
+individual and pairwise marginal; in particular each unit is ready half
+of the time, any two units are jointly ready a quarter of the time, and
+all pairwise correlations are zero.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Indicator</th>
+<th style="text-align: right;">P+</th>
+<th style="text-align: right;">P−</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Readiness of each unit</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="even">
+<td>Joint readiness of any pair</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr class="odd">
+<td>Third-order moment</td>
+<td style="text-align: right;">+1</td>
+<td style="text-align: right;">−1</td>
+</tr>
+<tr class="even">
+<td>Expected release value</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The calculation is reproduced in Appendix A. Even complete knowledge
+of pairwise correlations does not determine a genuinely three-way
+outcome in the unrestricted model. No empirical occurrence of these
+distributions is claimed.</p>
+<h1 id="measuring-ambiguity-in-an-evaluation-system">5. Measuring
+ambiguity in an evaluation system</h1>
+<h2 id="sharp-identified-intervals">5.1 Sharp identified intervals</h2>
+<p>A practical audit does not require collecting every possible
+interaction. Rather, one can determine how much ambiguity remains under
+the currently available indicators.</p>
+<p>Let Ω be a finite set of feasible action profiles. Let M be the
+matrix whose rows are the observed functions of a profile, including a
+constant-one row, and whose columns are indexed by Ω. In particular, for
+the low-order moment model the rows are χ_S for |S|≤k. Let m denote the
+vector of observed expectations. The admissible distributions are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒫</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>p</mi><mo>≥</mo><mn>0</mn><mo>:</mo><mi>M</mi><mi>p</mi><mo>=</mo><mi>m</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\mathcal P_M(m)=\{p\ge0:Mp=m\},
+</annotation></semantics></math></p>
+<p>where the constant row of M ensures that p has total mass one.
+Suppose this set is nonempty. The value vector W is restricted to Ω.</p>
+<p><strong>Definition 2 (Identification width).</strong> Define the
+sharp lower and upper bounds and their difference:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>L</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>min</mo><mrow><mi>p</mi><mo>∈</mo><msub><mi>𝒫</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><msup><mi>W</mi><mi>⊤</mi></msup><mi>p</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>U</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>max</mo><mrow><mi>p</mi><mo>∈</mo><msub><mi>𝒫</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><msup><mi>W</mi><mi>⊤</mi></msup><mi>p</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>B</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>U</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>L</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+L_M(m)&amp;=\min_{p\in\mathcal P_M(m)}W^\top p,\\
+U_M(m)&amp;=\max_{p\in\mathcal P_M(m)}W^\top p,\\
+B_M(m)&amp;=U_M(m)-L_M(m).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>All compatible expectations lie in [L_M,U_M]. Both extrema are
+attained because the feasible set is a nonempty closed subset of the
+probability simplex. For logical events these are classical sharp
+probability bounds in the tradition of Hailperin [14]. Adding valid
+measurement constraints weakly raises the lower bound and weakly lowers
+the upper bound at compatible observations. In the two-unit example, the
+width is 0.5 using local rates; observing the same-case joint completion
+rate reduces it to zero.</p>
+<p><strong>Proposition 2 (Dual certificates).</strong> By
+linear-programming strong duality,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>max</mo><mrow><mi>λ</mi><mo>:</mo><msup><mi>M</mi><mi>⊤</mi></msup><mi>λ</mi><mo>≤</mo><mi>W</mi></mrow></munder><msup><mi>λ</mi><mi>⊤</mi></msup><mi>m</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>U</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>min</mo><mrow><mi>λ</mi><mo>:</mo><msup><mi>M</mi><mi>⊤</mi></msup><mi>λ</mi><mo>≥</mo><mi>W</mi></mrow></munder><msup><mi>λ</mi><mi>⊤</mi></msup><mi>m</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_M(m)=\max_{\lambda:M^\top\lambda\le W}\lambda^\top m,\qquad
+U_M(m)=\min_{\lambda:M^\top\lambda\ge W}\lambda^\top m.
+</annotation></semantics></math></p>
+<p>The coefficient vector λ specifies a linear combination of observed
+functions that bounds the target value state by state. Thus a dashboard
+can be interpreted as a collection of possible certificates for
+organizational value. A linear combination that does not satisfy the
+statewise inequality is not such a certificate.</p>
+<p>Identification width is not the observed outcome gap and is not an
+estimate of economic loss. A narrow interval may coexist with severe
+incentive conflicts; a wide interval may coexist with excellent actual
+outcomes.</p>
+<h2
+id="when-is-a-set-of-indicators-sufficient-under-workflow-constraints">5.2
+When is a set of indicators sufficient under workflow constraints?</h2>
+<p><strong>Corollary 1.</strong> Over all probability distributions on
+Ω, the expected value is determined by the selected indicators if and
+only if W belongs to the row space of M.</p>
+<p>If W=Mᵀλ, then Wᵀp=λᵀMp. Conversely, if W is not in the row space,
+there exists v in the null space of M with Wᵀv≠0. The constant row
+forces the entries of v to sum to zero. Scaling its positive and
+negative parts by their common total mass gives two probability
+distributions with equal measurements and unequal value. ∎</p>
+<p>Unlike Proposition 1, this criterion applies to an arbitrary finite
+feasible set and arbitrary fixed measurement functions. It motivates
+validating the workflow before designing a dashboard.</p>
+<h2 id="a-worst-case-yardstick-for-metric-selection">5.3 A worst-case
+yardstick for metric selection</h2>
+<p>The realized width B_M(m) depends on which outcomes have actually
+been observed. To compare candidate dashboards before collecting data,
+define the worst-case width over all feasible observation vectors,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>B</mi><mo accent="true">¯</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>max</mo><mrow><mi>m</mi><mo>:</mo><msub><mi>𝒫</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><mi>⌀</mi></mrow></munder><msub><mi>B</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\overline B(M)=\max_{m:\mathcal P_M(m)\ne\varnothing}B_M(m).
+</annotation></semantics></math></p>
+<p><strong>Corollary 2 (Uniform approximation).</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>B</mi><mo accent="true">¯</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><munder><mo>min</mo><mi>λ</mi></munder><mo stretchy="false" form="postfix">∥</mo><mi>W</mi><mo>−</mo><msup><mi>M</mi><mi>⊤</mi></msup><mi>λ</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\overline B(M)=2\min_\lambda\|W-M^\top\lambda\|_\infty.
+</annotation></semantics></math></p>
+<p><strong>Proof.</strong> The difference v=p−q of two probability
+distributions satisfying Mp=Mq belongs to {v: Mv=0, ||v||_1≤2}.
+Conversely, each such v has positive and negative parts with equal
+masses t≤1. Adding the same probability mass of size 1−t to both parts
+realizes v as a difference of two distributions sharing the
+measurements. Therefore</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>B</mi><mo accent="true">¯</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>max</mo><mrow><mi>M</mi><mi>v</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>≤</mo><mn>2</mn></mrow></munder><msup><mi>W</mi><mi>⊤</mi></msup><mi>v</mi><mo>=</mo><mn>2</mn><munder><mo>min</mo><mi>λ</mi></munder><mo stretchy="false" form="postfix">∥</mo><mi>W</mi><mo>−</mo><msup><mi>M</mi><mi>⊤</mi></msup><mi>λ</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\overline B(M)=\max_{Mv=0,\,\|v\|_1\le2}W^\top v
+=2\min_\lambda\|W-M^\top\lambda\|_\infty.
+</annotation></semantics></math></p>
+<p>The last equality is standard finite-dimensional ℓ_1/ℓ_∞
+linear-programming duality. ∎</p>
+<p>This corollary provides a common scale for comparing dashboards and
+is not a new approximation theorem. If candidate metric j has a
+governance and implementation cost d_j, a proposed design problem is to
+minimize the worst-case width subject to a measurement budget:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>min</mo><mrow><mi>J</mi><mo>:</mo><mspace width="0.167em"></mspace><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>J</mi></mrow></munder><msub><mi>d</mi><mi>j</mi></msub><mo>≤</mo><mi>B</mi></mrow></munder><mover><mi>B</mi><mo accent="true">¯</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>M</mi><mi>J</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\min_{J:\,\sum_{j\in J}d_j\le B}\overline B(M_J).
+</annotation></semantics></math></p>
+<p>The constant row is always retained. The budget B and the costs d_j
+must be measured or agreed upon rather than selected to rationalize a
+particular dashboard. The resulting worst-case width and actual width
+answer different questions.</p>
+<h2 id="process-constraints-may-eliminate-a-metric">5.4 Process
+constraints may eliminate a metric</h2>
+<p>Use 0/1 rather than ±1 notation for the three readiness variables D,
+S, O, and set W=DSO. Readiness always refers to the same case and the
+same version at a specified time. Without workflow restrictions, the
+second-order marginals in Section 4.4 identify W only within [0,0.25].
+The bounds are sharp: the two parity distributions attain them.</p>
+<p>Now consider two hypothetical workflows.</p>
+<p>If operational readiness implies development completion (O≤D), then
+W=SO on every feasible state. A security–operations joint rate already
+identifies the target; a three-way metric is redundant.</p>
+<p>If operational readiness implies security approval, which in turn
+implies development completion (O≤S≤D), then W=O. A single operations
+rate is sufficient. The latter conclusion applies only to the defined
+readiness target; it does not, for example, guarantee later customer
+adoption or a successful rollout.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Feasible workflow</th>
+<th>Value identity</th>
+<th>Sufficient observed function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unrestricted</td>
+<td>DSO</td>
+<td>Joint three-way readiness</td>
+</tr>
+<tr class="even">
+<td>O ≤ D</td>
+<td>SO</td>
+<td>Joint security and operations readiness</td>
+</tr>
+<tr class="odd">
+<td>O ≤ S ≤ D</td>
+<td>O</td>
+<td>Operations readiness rate</td>
+</tr>
+</tbody>
+</table>
+<p>These identities can be checked by enumeration of the feasible states
+(Appendix A). An actual workflow may violate the simplifying
+restrictions through asynchronous updates, stale approvals, missing
+observations, or approvals of a different release version. Accordingly,
+the first audit step is to validate event lineage and feasible states,
+not to add more performance indicators. This is a concrete implication
+of the proposed framework: high-order metrics should be collected only
+when existing metrics and validated process constraints cannot identify
+the target adequately.</p>
+<h1 id="the-geometry-and-cost-of-synchronization">6. The geometry and
+cost of synchronization</h1>
+<h2 id="communication-model">6.1 Communication model</h2>
+<p>Represent the organization by a weighted directed graph G=(N,E,c).
+Vertices are units or shared information platforms. An edge is an
+authorized information path with marginal cost c_e≥0 per transmitted
+bit. A shortest-path cost gives a directed distance when a path exists.
+Any conversion from bits to review time or money is an empirical
+modeling assumption; real communication may have fixed attention,
+interpretation, and verification costs.</p>
+<p>There is a finite random case variable Θ. Unit i initially holds side
+information S_i and must recover a specified decision-relevant quantity
+Z_i=f_i(Θ), such as an accepted release version or an approval status.
+This requirement does not imply that every unit must receive all
+information.</p>
+<p>Consider deterministic, error-free protocols with a fixed
+communication schedule and a fixed total bit length b_e on each directed
+edge. A unit processes its initial information and its received
+messages. Timing, the presence or absence of messages, and the schedule
+do not convey additional free information. The success criterion is
+correct recovery of each required Z_i. This idealized model is
+deliberately restricted; it excludes many real coordination costs.</p>
+<h2 id="proposition-3-an-information-cut-bound">6.2 Proposition 3: an
+information cut bound</h2>
+<p>For a nonempty vertex set D⊆N, let S_D and Z_D denote the tuples of
+initial information and required quantities of the units inside D.
+Entropy H is measured in bits. Define δ⁻(D) as the set of edges directed
+from outside D into D.</p>
+<p><strong>Proposition 3.</strong> Every successful fixed-length,
+error-free protocol satisfies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>e</mi><mo>∈</mo><msup><mi>δ</mi><mo>−</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><msub><mi>b</mi><mi>e</mi></msub><mo>≥</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Z</mi><mi>D</mi></msub><mo>∣</mo><msub><mi>S</mi><mi>D</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{e\in\delta^-(D)} b_e\ge H(Z_D\mid S_D).
+</annotation></semantics></math></p>
+<p><strong>Proof.</strong> Regard the vertices in D as a single
+cooperating receiver. It can reconstruct its own internal computation
+and communication from S_D and the incoming transcript M_D under the
+fixed protocol. Exact recovery implies H(Z_D|S_D,M_D)=0. Hence</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Z</mi><mi>D</mi></msub><mo>∣</mo><msub><mi>S</mi><mi>D</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Z</mi><mi>D</mi></msub><mo>;</mo><msub><mi>M</mi><mi>D</mi></msub><mo>∣</mo><msub><mi>S</mi><mi>D</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>M</mi><mi>D</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><munder><mo>∑</mo><mrow><mi>e</mi><mo>∈</mo><msup><mi>δ</mi><mo>−</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><msub><mi>b</mi><mi>e</mi></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+H(Z_D\mid S_D)&amp;=I(Z_D;M_D\mid S_D)\\
+&amp;\le H(M_D)\le\sum_{e\in\delta^-(D)}b_e.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>The final inequality is the maximum entropy of a fixed-length binary
+transcript. ∎</p>
+<p>An immediate relaxation of the minimum resource cost is the linear
+program</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>C</mi><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">B</mi></mrow></msub><mo>=</mo><munder><mo>min</mo><mrow><msub><mi>b</mi><mi>e</mi></msub><mo>≥</mo><mn>0</mn></mrow></munder><mspace width="0.222em"></mspace></mtd><mtd columnalign="left" style="text-align: left"><munder><mo>∑</mo><mrow><mi>e</mi><mo>∈</mo><mi>E</mi></mrow></munder><msub><mi>c</mi><mi>e</mi></msub><msub><mi>b</mi><mi>e</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mrow><mtext mathvariant="normal">s.t. </mtext><mspace width="0.333em"></mspace></mrow></mtd><mtd columnalign="left" style="text-align: left"><munder><mo>∑</mo><mrow><mi>e</mi><mo>∈</mo><msup><mi>δ</mi><mo>−</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><msub><mi>b</mi><mi>e</mi></msub><mo>≥</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Z</mi><mi>D</mi></msub><mo>∣</mo><msub><mi>S</mi><mi>D</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>⌀</mi><mo>≠</mo><mi>D</mi><mo>⊆</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+C_{\mathrm{LB}}=\min_{b_e\ge0}\ &amp;\sum_{e\in E}c_e b_e\\
+\text{s.t. }&amp; \sum_{e\in\delta^-(D)} b_e\ge H(Z_D\mid S_D)
+\quad(\varnothing\ne D\subseteq N).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Every successful protocol’s cost is at least C_LB. The bound follows
+from the standard cut argument, in the spirit of network information and
+function computation [8,11]. It need not be achievable in an arbitrary
+network; real-valued bit allocations, edge constraints, processing
+requirements, and coding restrictions matter.</p>
+<h2 id="worked-example-a-common-decision-bit">6.3 Worked example: a
+common decision bit</h2>
+<p>A development unit knows a uniform binary decision Z. Security and
+operations have no initial information about it, and both must recover
+it. Communication occurs only along the chain
+development→security→operations, with unit cost per transmitted bit.</p>
+<figure class="workflow">
+<svg viewBox="0 0 660 132" role="img" aria-labelledby="diagram-title">
+<title id="diagram-title">
+One bit of information is forwarded from development to security and
+from security to operations.
+</title>
+<rect x="12" y="42" width="180" height="56" rx="8" fill="#e6eff3" stroke="#35647a"/><rect x="240" y="42" width="180" height="56" rx="8" fill="#e6eff3" stroke="#35647a"/><rect x="468" y="42" width="180" height="56" rx="8" fill="#e6eff3" stroke="#35647a"/><g fill="#19394a" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle"><text x="102" y="66">Development</text><text x="102" y="84" font-size="13">Owns
+Z</text><text x="330" y="75">Security</text><text x="558" y="75">Operations</text><text x="216" y="25" font-size="12">1
+bit · cost 1</text><text x="444" y="25" font-size="12">1 bit · cost
+1</text></g><g stroke="#35647a" stroke-width="2" fill="none"><path d="M192 70 H239 M231 64 L239 70 L231 76"/><path d="M420 70 H467 M459 64 L467 70 L459 76"/></g>
+</svg>
+<figcaption>
+Figure 1. Fixed-length information forwarding on a three-unit chain.
+</figcaption>
+</figure>
+<p>The cut {security, operations} requires at least one bit entering
+from development; the cut {operations} requires at least one bit
+entering from security. The lower bound is 2. Simply forwarding the bit
+once on each edge costs 2, so the lower bound is tight for this chain. A
+fixed protocol that repeats both transmissions costs 4 and has an
+improvement opportunity of 2 under these assumptions.</p>
+<p>A real confirmation may have independent value for verification,
+authorization, or auditability. It would be invalid to declare it
+unnecessary solely because the recipient already received the decision
+bit. A shared data platform may change the communication graph and
+initial information; its maintenance, accuracy, and access control must
+be accounted for.</p>
+<h2 id="bounding-the-improvement-opportunity">6.4 Bounding the
+improvement opportunity</h2>
+<p>For a fixed graph, information requirement, and success condition,
+suppose C_obs is the cost of the observed feasible protocol, C_LB the
+theoretical lower bound, and C_UB the cost of a feasible alternative.
+Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>−</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">U</mi><mi mathvariant="normal">B</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>−</mo><msub><mi>C</mi><mo>min</mo></msub><mo>≤</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>−</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">B</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\max(0,C_{\mathrm{obs}}-C_{\mathrm{UB}})
+\le C_{\mathrm{obs}}-C_{\min}
+\le C_{\mathrm{obs}}-C_{\mathrm{LB}}.
+</annotation></semantics></math></p>
+<p>The difference between observed cost and a theoretical lower bound is
+an upper bound on potential savings, not proof that this much waste can
+be removed. A feasible alternative provides a lower bound on attainable
+improvement. Comparing protocols with different required information,
+error tolerance, or governance constraints requires adjusting the model
+rather than silently relaxing the success condition.</p>
+<h1 id="integrating-incentives-and-organizational-design">7. Integrating
+incentives and organizational design</h1>
+<h2 id="aligning-unilateral-incentives">7.1 Aligning unilateral
+incentives</h2>
+<p>Suppose that organizational value is observable and that the
+following effective payoff can be implemented, including the relevant
+private costs. For fixed baseline action a_i⁰ and positive α_i,
+define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><msub><mi>′</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>α</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">{</mo><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>a</mi><mi>i</mi><mn>0</mn></msubsup><mo>,</mo><msub><mi>a</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R&#39;_i(a)=\alpha_i\{W(a)-W(a_i^0,a_{-i})\}.
+</annotation></semantics></math></p>
+<p><strong>Proposition 4.</strong> Under this payoff, Δ_i
+R′<em>i/α_i=Δ_i W for every fixed a</em>{−i}; hence the local incentive
+gap is identically zero. The proof follows immediately by subtracting
+the two unilateral payoffs: the baseline term cancels. This constructs a
+weighted potential game [7] and is a form of baseline-subtracted
+difference reward [15].</p>
+<p>Local alignment does not ensure global optimality. Suppose all three
+units must be ready for a release worth one and each readiness action
+costs c∈(0,1/3). Writing x_i∈{0,1}, net organizational value is
+W=x_1x_2x_3−c(x_1+x_2+x_3). All units ready yields 1−3c&gt;0. Yet when
+all units are not ready, a unilateral readiness action incurs a cost
+with no benefit. The all-not-ready profile is a strict local equilibrium
+under the aligned payoffs. Coordinated commitment or a different
+transition mechanism is required to reach the better outcome.</p>
+<p>Such effective payoffs may be infeasible as real compensation
+contracts. Counterfactual baseline values, risk preferences, private
+costs, budget constraints, noncontractible outcomes, and measurement
+errors must be considered. Cross-functional outcome indicators, aligned
+evaluation windows, and shared responsibility are possible
+interventions, not automatic solutions.</p>
+<h2 id="a-joint-design-problem">7.2 A joint design problem</h2>
+<p>Let R specify an evaluation system, G the communication architecture,
+and π a feasible protocol for coordination and decisions. Let P_{R,G,π}
+denote the induced distribution of actions under a specified behavioral
+model or an empirically estimated response. We do not assume that the
+designer can freely choose this distribution.</p>
+<p>For λ≥0 converting communication cost into the unit of organizational
+value, and implementation cost K, one may consider the design
+objective</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>max</mo><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>,</mo><mi>G</mi><mo>,</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>ℱ</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">{</mo><msub><mi>𝔼</mi><msub><mi>P</mi><mrow><mi>R</mi><mo>,</mo><mi>G</mi><mo>,</mo><mi>π</mi></mrow></msub></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>W</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><mi>λ</mi><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>,</mo><mi>G</mi><mo>,</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\max_{(R,G,\pi)\in\mathcal F}
+\left\{\mathbb{E}_{P_{R,G,\pi}}[W]-\lambda C(G,\pi)-K(R,G,\pi)\right\}.
+</annotation></semantics></math></p>
+<p>The feasible set includes budgets, mandatory safety and legal
+constraints, access control, privacy, and necessary independence between
+roles. Without a behavioral model and credible cost calibration, the
+objective is a design formulation, not a solved optimization
+problem.</p>
+<p>AI-assisted coordination is one possible intervention. It may
+standardize case identifiers and review outcomes, route changes in
+approval status, or reduce search and interpretation time. It can also
+propagate incorrect or stale states, overload recipients, or shift work
+to other teams. Comparisons should hold the decision requirement and
+quality standard fixed, and include the operating costs and governance
+of the communication system.</p>
+<h1 id="empirical-evaluation">8. Empirical evaluation</h1>
+<h2 id="unit-of-analysis-and-data">8.1 Unit of analysis and data</h2>
+<p>A first application could be a software-release workflow with
+development, security, and operations. The unit of analysis is the case
+and version, not the individual employee. Define the eligible
+population, observation and follow-up windows, readiness criteria, and
+lineage rules before measuring the indicators.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Operational definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Case/version identifier</td>
+<td>Identifies the same case and release version across teams</td>
+</tr>
+<tr class="even">
+<td>a_1, a_2, a_3</td>
+<td>Recorded readiness states and timestamps</td>
+</tr>
+<tr class="odd">
+<td>W</td>
+<td>Agreed outcome value and resource costs; quality constraints</td>
+</tr>
+<tr class="even">
+<td>R_i</td>
+<td>Evaluation rules and, where estimable, behavioral incentives</td>
+</tr>
+<tr class="odd">
+<td>S_i, Z_i</td>
+<td>Initially available and decision-required information</td>
+</tr>
+<tr class="even">
+<td>c_e, C_obs</td>
+<td>Communication effort, verification, waiting, and rework, recorded
+separately</td>
+</tr>
+<tr class="odd">
+<td>Context s</td>
+<td>Complexity, dependency count, regulation, priority, time period</td>
+</tr>
+</tbody>
+</table>
+<p>Do not equate waiting time with labor cost. Missing or unobserved
+status must not be coded as known non-readiness. Audit the source and
+version lineage of each event before imposing process restrictions.
+Apply data minimization, access controls, aggregation, and retention
+limits. The framework diagnoses systems and processes; it is not an
+individual surveillance or employee-ranking tool.</p>
+<p>With small samples, higher-order moments are noisy. Begin with three
+binary units (eight profiles); estimate uncertainty intervals and report
+sparse cells. More complex workflows may require restricting
+interactions using their task dependency structure, or regularized or
+hierarchical estimation. If moment estimates are uncertain, enlarge the
+constraint set in the linear programs by jointly valid confidence
+regions rather than treating sample proportions as exact population
+expectations.</p>
+<h2 id="pre-specified-hypotheses">8.2 Pre-specified hypotheses</h2>
+<p><strong>H1 (Incremental information value).</strong> For a
+decision-time cutoff, models using valid joint readiness information
+improve prediction of a later, independently recorded organizational
+outcome relative to models using only local indicators. Compare
+first-order, second-order, and higher-order models on held-out future
+cases using error, log loss, and calibration. If joint information does
+not improve prediction, the empirical claim of additional value in the
+studied workflow is not supported. The contemporaneous AND of the exact
+flags must not be the prediction endpoint; it is a descriptive audit
+target. A suitable future endpoint might be release by a pre-specified
+deadline without rollback within a pre-specified window, independently
+sourced. Prediction and identification are different tasks.</p>
+<p><strong>H2 (Collective incentive effect).</strong> Under comparable
+resource and role conditions, adding a case-level collective outcome
+indicator improves joint readiness and organizational value without
+degrading pre-specified quality or safety outcomes. An observed
+association alone does not establish this causal claim.</p>
+<p><strong>H3 (Synchronization effect).</strong> Accurate,
+access-controlled shared information reduces human re-verification
+effort or waiting time while preserving comparable decision quality and
+organizational outcomes. Test whether the stylized communication model
+explains observed effort. If not, consider fixed setup costs,
+verification requirements, attention constraints, or information
+reliability.</p>
+<h2 id="intervention-and-evaluation-design">8.3 Intervention and
+evaluation design</h2>
+<p>Consider a 2×2 design: current evaluation versus an additional
+collective outcome measure, crossed with current information sharing
+versus a common case-state mechanism. Begin with shadow metrics or
+simulations before any real compensation changes. Where team-level
+assignment is feasible, consider cluster randomization and explicitly
+check interference across cases and teams. If randomization is
+infeasible, use staged implementation and comparable groups, assess
+pre-trends and confounders, and avoid attributing observational
+differences to the intervention without sufficient assumptions.</p>
+<p>Primary endpoints are agreed organizational value or on-time safe
+release and coordination cost, with person-hours and elapsed waiting
+reported separately. Secondary measures include identification width,
+joint readiness, predictive performance, quality, safety, and rework.
+Determine sample size from prior variability, clustering, and a
+pre-specified minimum effect. Report effect estimates and uncertainty,
+adherence, missingness, and attrition.</p>
+<p>An AI intervention must retain authorization boundaries and
+confidentiality. Audit whether a decrease in coordination work for one
+unit merely transfers that work to another. No employer data or actual
+human evaluation data are required for the synthetic theoretical
+examples.</p>
+<h1 id="limitations-and-research-directions">9. Limitations and research
+directions</h1>
+<p>First, W is an agreed modeled objective rather than an objectively
+unique measure of an organization’s true value. Short-term profit,
+long-term quality, and safety may require multiple objectives, Pareto
+comparisons, and mandatory constraints. Second, high-order dependence in
+the action distribution differs from high-order interaction in the value
+function. Valid process restrictions or stable distributions may make
+low-order measurement sufficient even when the unrestricted function has
+high degree. Third, the communication bound is a mathematical result for
+fixed-length, error-free information recovery, not a measured bound on
+meetings, psychological effort, or real engineering labor. Those costs
+need independent calibration and validation.</p>
+<p>Further directions include sparse task-dependency tensor models,
+general finite or continuous actions, statistically robust
+identification intervals, invariance under organizational regrouping,
+and cost–accuracy trade-offs under imperfect information. It is open
+within the proposed organizational model whether coordination cost
+should be additive across independent cases or subadditive when cases
+share infrastructure and knowledge. A useful axiomatic geometry must be
+motivated by operationally meaningful properties, not inferred from
+arithmetic tensor geometry.</p>
+<p>A systematic literature review and independent proof audit are needed
+before asserting scholarly novelty of the integrated framework. No
+empirical results or peer-review status are claimed.</p>
+<h1 id="conclusion">10. Conclusion</h1>
+<p>A local KPI can be useful while remaining insufficient to identify
+collective value. In a finite binary model, the degree of the value
+function determines whether all low-order marginals suffice under
+unrestricted action distributions. More generally, workflow restrictions
+and measurable functions determine identification through their row
+space. Sharp intervals and uniform approximation provide complementary
+criteria for evaluating candidate dashboards. A separate communication
+model gives a lower bound on the resources needed to recover
+decision-relevant information. Aligned incentives do not by themselves
+solve a coordination problem.</p>
+<p>The practical proposal is to audit the evaluation system rather than
+automatically add more metrics or blame individual workers: validate the
+joint process and its constraints, determine which outcomes the observed
+measures identify, locate misaligned incentives, and bound the
+attainable reduction in coordination cost. The framework provides
+explicit theoretical statements and falsifiable empirical hypotheses for
+this purpose.</p>
+<h1 id="references">References</h1>
+<p>[1] Holmström, B. (1982). Moral Hazard in Teams. <em>The Bell Journal
+of Economics</em>, 13(2), 324–340. <a
+href="https://doi.org/10.2307/3003457">DOI</a></p>
+<p>[2] Holmström, B., &amp; Milgrom, P. (1991). Multitask
+Principal–Agent Analyses: Incentive Contracts, Asset Ownership, and Job
+Design. <em>Journal of Law, Economics, &amp; Organization</em>, 7,
+24–52. <a
+href="https://doi.org/10.1093/jleo/7.special_issue.24">DOI</a></p>
+<p>[3] Milgrom, P., &amp; Roberts, J. (1990). The Economics of Modern
+Manufacturing: Technology, Strategy, and Organization. <em>American
+Economic Review</em>, 80(3), 511–528. <a
+href="https://web.stanford.edu/~milgrom/publishedarticles/The%20Economics%20of%20Modern%20Manufacturing.pdf">Author’s
+copy</a></p>
+<p>[4] Radner, R. (1962). Team Decision Problems. <em>The Annals of
+Mathematical Statistics</em>, 33(3), 857–881. <a
+href="https://doi.org/10.1214/aoms/1177704455">DOI</a></p>
+<p>[5] Garicano, L. (2000). Hierarchies and the Organization of
+Knowledge in Production. <em>Journal of Political Economy</em>, 108(5),
+874–904. <a href="https://doi.org/10.1086/317671">DOI</a></p>
+<p>[6] Amari, S. (2001). Information Geometry on Hierarchy of
+Probability Distributions. <em>IEEE Transactions on Information
+Theory</em>, 47(5), 1701–1711. <a
+href="https://doi.org/10.1109/18.930911">DOI</a></p>
+<p>[7] Monderer, D., &amp; Shapley, L. S. (1996). Potential Games.
+<em>Games and Economic Behavior</em>, 14(1), 124–143. <a
+href="https://doi.org/10.1006/game.1996.0044">DOI</a></p>
+<p>[8] Ahlswede, R., Cai, N., Li, S.-Y. R., &amp; Yeung, R. W. (2000).
+Network Information Flow. <em>IEEE Transactions on Information
+Theory</em>, 46(4), 1204–1216. <a
+href="https://doi.org/10.1109/18.850663">DOI</a></p>
+<p>[9] Eto, T. (2026). The Integers We Thought We Knew: Arithmetic
+Tensor Geometry through the Proofs of Alpöge and OpenAI.
+arXiv:2612.39031v1 (unrefereed preprint, submitted December 23, 2026).
+<a href="https://arxiv.org/abs/2612.39031">arXiv</a></p>
+<p>[10] Baker, G. P. (1992). Incentive Contracts and Performance
+Measurement. <em>Journal of Political Economy</em>, 100(3), 598–614. <a
+href="https://doi.org/10.1086/261831">DOI</a></p>
+<p>[11] Appuswamy, R., Franceschetti, M., Karamchandani, N., &amp;
+Zeger, K. (2009; revised 2010). Network Coding for Computing: Cut-Set
+Bounds. <a href="https://arxiv.org/abs/0912.2820">arXiv:0912.2820v3</a>;
+<a href="https://doi.org/10.1109/TIT.2010.2095070">journal DOI</a></p>
+<p>[12] O’Donnell, R. (2014). <em>Analysis of Boolean Functions</em>.
+Cambridge University Press. <a
+href="https://doi.org/10.1017/CBO9781139814782">DOI</a></p>
+<p>[13] Manski, C. F. (2003). <em>Partial Identification of Probability
+Distributions</em>. Springer. <a
+href="https://doi.org/10.1007/b97478">DOI</a></p>
+<p>[14] Hailperin, T. (1965). Best Possible Inequalities for the
+Probability of a Logical Function of Events. <em>The American
+Mathematical Monthly</em>, 72(4), 343–359. <a
+href="https://doi.org/10.1080/00029890.1965.11970533">DOI</a></p>
+<p>[15] Wolpert, D. H., &amp; Tumer, K. (2001). Optimal Payoff Functions
+for Members of Collectives. <em>Advances in Complex Systems</em>. <a
+href="https://doi.org/10.1142/S0219525901000188">DOI</a></p>
+<h1 id="appendix-a.-reproducible-synthetic-enumeration">Appendix A.
+Reproducible synthetic enumeration</h1>
+<p>The following minimal Python program enumerates all eight binary
+profiles for Section 4.4 and verifies the identities in Section 5.4. It
+does not use empirical data.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> product, combinations</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> prod</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>states <span class="op">=</span> <span class="bu">list</span>(product((<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>), repeat<span class="op">=</span><span class="dv">3</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sign <span class="kw">in</span> (<span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> [(<span class="dv">1</span> <span class="op">+</span> sign <span class="op">*</span> prod(a)) <span class="op">/</span> <span class="dv">8</span> <span class="cf">for</span> a <span class="kw">in</span> states]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">sum</span>(p) <span class="op">==</span> <span class="dv">1</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    moments <span class="op">=</span> {</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        S: <span class="bu">sum</span>(w <span class="op">*</span> prod(a[i] <span class="cf">for</span> i <span class="kw">in</span> S) <span class="cf">for</span> a, w <span class="kw">in</span> <span class="bu">zip</span>(states, p))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> k <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> S <span class="kw">in</span> combinations(<span class="bu">range</span>(<span class="dv">3</span>), k)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    value <span class="op">=</span> <span class="bu">sum</span>(w <span class="cf">for</span> a, w <span class="kw">in</span> <span class="bu">zip</span>(states, p) <span class="cf">if</span> a <span class="op">==</span> (<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">all</span>(v <span class="op">==</span> <span class="dv">0</span> <span class="cf">for</span> S, v <span class="kw">in</span> moments.items() <span class="cf">if</span> <span class="bu">len</span>(S) <span class="op">&lt;=</span> <span class="dv">2</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> moments[(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>)] <span class="op">==</span> sign</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> value <span class="op">==</span> (<span class="fl">0.25</span> <span class="cf">if</span> sign <span class="op">==</span> <span class="dv">1</span> <span class="cf">else</span> <span class="dv">0</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(sign, moments, value)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>binary <span class="op">=</span> <span class="bu">list</span>(product((<span class="dv">0</span>, <span class="dv">1</span>), repeat<span class="op">=</span><span class="dv">3</span>))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> d, s, o <span class="kw">in</span> binary:</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> o <span class="op">&lt;=</span> d:</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> d<span class="op">*</span>s<span class="op">*</span>o <span class="op">==</span> s<span class="op">*</span>o</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> o <span class="op">&lt;=</span> s <span class="op">&lt;=</span> d:</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> d<span class="op">*</span>s<span class="op">*</span>o <span class="op">==</span> o</span></code></pre></div>
+<h1 id="appendix-b.-research-status">Appendix B. Research status</h1>
+<p>The examples can be reproduced without proprietary data. Future work
+includes a targeted novelty review, independent scrutiny of the proofs
+and assumptions, and evaluation with appropriately authorized data. The
+manuscript reports no empirical results.</p>
+</body>
+</html>
