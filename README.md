@@ -1,8 +1,8 @@
 # Tensor Geometry of Organizational Coordination
 
-**Daisuke Sato**, Independent Researcher · Working paper v0.2 · December 29, 2026
+**Daisuke Sato**, Independent Researcher · Working paper v0.3 · December 30, 2026
 
-[Read the paper on GitHub Pages](https://eccyan.github.io/organizational-tensor-geometry/) · [Manuscript source](paper.md) · [Verification code](code/check_examples.py) · [Change log](CHANGELOG.md)
+[Read the paper on GitHub Pages](https://eccyan.github.io/organizational-tensor-geometry/) · [Manuscript source](paper.md) · [Original examples](code/check_examples.py) · [Greedy selection check](code/check_greedy.py) · [Change log](CHANGELOG.md)
 
 This theoretical working paper proposes a framework to audit local incentive alignment, loss of information in KPI projections, and the communication cost of cross-functional coordination. It integrates established mathematical tools; it is not a claimed extension of arithmetic tensor geometry. Synthetic examples only, no empirical results or peer review.
 
@@ -12,9 +12,10 @@ Requires Python 3. No external dependencies.
 
 ```sh
 python3 code/check_examples.py
+python3 code/check_greedy.py
 ```
 
-The program checks the parity construction and the workflow-restriction identities used in the manuscript.
+The first program checks the parity construction and workflow-restriction identities; the second checks the greedy metric-selection counterexample over 1,560,780 count vectors.
 
 ## Cite
 

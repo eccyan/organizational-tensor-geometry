@@ -89,7 +89,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div class="site-links"><a href="https://github.com/eccyan/organizational-tensor-geometry">GitHub repository</a><a href="paper.md">Manuscript source</a><a href="code/check_examples.py">Verification code</a><a href="CHANGELOG.md">Revision history</a><a href="LICENSE.md">Licenses</a></div>
+<div class="site-links"><a href="https://github.com/eccyan/organizational-tensor-geometry">GitHub repository</a><a href="paper.md">Manuscript source</a><a href="code/check_examples.py">Original examples</a><a href="code/check_greedy.py">Greedy check</a><a href="CHANGELOG.md">Revision history</a><a href="LICENSE.md">Licenses</a></div>
 <header id="title-block-header">
 <h1 class="title">Tensor Geometry of Organizational Coordination:
 Incentive Misalignment, Higher-Order Complementarity, and the Cost of
@@ -148,7 +148,12 @@ When is a set of indicators sufficient under workflow
 constraints?</a></li>
 <li><a href="#a-worst-case-yardstick-for-metric-selection"
 id="toc-a-worst-case-yardstick-for-metric-selection">5.3 A worst-case
-yardstick for metric selection</a></li>
+yardstick for metric selection</a>
+<ul>
+<li><a href="#complementarity-and-failure-of-greedy-metric-selection"
+id="toc-complementarity-and-failure-of-greedy-metric-selection">5.3.1
+Complementarity and failure of greedy metric selection</a></li>
+</ul></li>
 <li><a href="#process-constraints-may-eliminate-a-metric"
 id="toc-process-constraints-may-eliminate-a-metric">5.4 Process
 constraints may eliminate a metric</a></li>
@@ -198,13 +203,21 @@ directions</a></li>
 <li><a href="#references" id="toc-references">References</a></li>
 <li><a href="#appendix-a.-reproducible-synthetic-enumeration"
 id="toc-appendix-a.-reproducible-synthetic-enumeration">Appendix A.
-Reproducible synthetic enumeration</a></li>
+Reproducible synthetic enumeration</a>
+<ul>
+<li><a href="#a.1-original-binary-and-workflow-examples"
+id="toc-a.1-original-binary-and-workflow-examples">A.1 Original binary
+and workflow examples</a></li>
+<li><a href="#a.2-exact-finite-grid-check-of-proposition-2a"
+id="toc-a.2-exact-finite-grid-check-of-proposition-2a">A.2 Exact
+finite-grid check of Proposition 2a</a></li>
+</ul></li>
 <li><a href="#appendix-b.-research-status"
 id="toc-appendix-b.-research-status">Appendix B. Research
 status</a></li>
 </ul>
 </nav>
-<p><strong>Working paper v0.2</strong> | December 29, 2026</p>
+<p><strong>Working paper v0.3</strong> | December 30, 2026</p>
 <p><strong>Daisuke Sato</strong> · Independent Researcher</p>
 <p>Working paper (not peer-reviewed). Manuscript licensed under <a
 href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>;
@@ -229,19 +242,22 @@ marginal distributions of order at most k if and only if its Walsh
 expansion has degree at most k. When only selected indicators are
 available, sharp bounds on value follow from linear programming, and
 their worst-case width equals twice the best uniform approximation error
-of the value function by the observed indicators. Feasible workflow
-constraints can eliminate the need for additional metrics: an ordered
-approval process may render an apparently higher-order outcome
-identifiable from a single existing rate. We then model the organization
-as a weighted communication graph and derive an information-theoretic
-lower bound for error-free synchronization under a fixed-length
-protocol. Finally, we show why aligning unilateral incentives need not
-select the globally efficient outcome and propose a design and empirical
-evaluation procedure for joint metrics and information-sharing
-interventions, including AI-assisted coordination. The results are
-theoretical, and the examples are synthetic. The contribution is a
-diagnostic framework integrating established tools, not a new theorem of
-arithmetic tensor geometry.</p>
+of the value function by the observed indicators. An eight-state
+counterexample shows that sequential greedy metric selection can achieve
+an arbitrarily small fraction of the optimal worst-case width reduction,
+even with two equal-cost measurements. Feasible workflow constraints can
+eliminate the need for additional metrics: an ordered approval process
+may render an apparently higher-order outcome identifiable from a single
+existing rate. We then model the organization as a weighted
+communication graph and derive an information-theoretic lower bound for
+error-free synchronization under a fixed-length protocol. Finally, we
+show why aligning unilateral incentives need not select the globally
+efficient outcome and propose a design and empirical evaluation
+procedure for joint metrics and information-sharing interventions,
+including AI-assisted coordination. The results are theoretical, and the
+examples are synthetic. The contribution is a diagnostic framework
+integrating established tools, not a new theorem of arithmetic tensor
+geometry.</p>
 <p><strong>Keywords:</strong> organizational economics; performance
 measurement; complementarity; partial identification; tensor
 representations; communication costs; organizational design; AI
@@ -307,6 +323,18 @@ elementary consequence of the Walsh basis; the linear programs and their
 duality are standard mathematical tools. The baseline-subtracted payoff
 in Section 7 is a weighted potential game [7] related to the difference
 rewards studied by Wolpert and Tumer [15].</p>
+<p>Information selection and its complementarity have substantial
+precedents. Krause and Guestrin [16] show that information gain is not
+generally submodular and obtain guarantees under additional
+conditional-independence assumptions. Chen and Waggoner [17] study
+informational substitutes and complements in decision problems; Das and
+Kempe [18] quantify approximate submodularity and analyze greedy
+selection. Section 5.3 applies the complementarity issue to a different
+objective: reduction of worst-case partial-identification width given
+aggregate measurement functions, without assuming a specific prior
+distribution or expected decision utility. The counterexample does not
+establish the novelty of complementarity or greedy failure in
+general.</p>
 <p>The intended contribution is therefore not the discovery of a new
 Fourier, probability-bound, or network-coding theorem. It is the
 integration of the foregoing tools into a workflow-level audit:
@@ -640,6 +668,122 @@ minimize the worst-case width subject to a measurement budget:</p>
 must be measured or agreed upon rather than selected to rationalize a
 particular dashboard. The resulting worst-case width and actual width
 answer different questions.</p>
+<h3 id="complementarity-and-failure-of-greedy-metric-selection">5.3.1
+Complementarity and failure of greedy metric selection</h3>
+<p>A dashboard designer might select one metric at a time, choosing the
+affordable metric that yields the largest immediate decrease in
+worst-case identification width. Although the reduction is monotone
+under the addition of valid metrics, it is not necessarily
+submodular.</p>
+<p><strong>Proposition 2a (Failure of one-at-a-time selection).</strong>
+Let all eight states of (D,S,Z) ∈ {0,1}³ be feasible, let W=DS, and let
+the three candidate measurement functions be D, S, and T=(1+ε)W+Z, where
+0&lt;ε&lt;1. Each reports only its expectation and has unit cost. The
+constant row is always known, and at most two metrics can be selected.
+Define the reduction in worst-case width as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mover><mi>B</mi><mo accent="true">¯</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>M</mi><mi>⌀</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mover><mi>B</mi><mo accent="true">¯</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>M</mi><mi>J</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F(J)=\overline B(M_\varnothing)-\overline B(M_J).
+</annotation></semantics></math></p>
+<p>There is no positive uniform constant approximation guarantee for the
+reduction achieved by greedy selection maximizing the immediate marginal
+gain at each step.</p>
+<p><strong>Proof.</strong> Without measurements, or with either D or S
+alone, the worst-case width is one. For D alone, set D=1 in both
+distributions and vary S between zero and one; the case of S alone is
+symmetric. Observing both D and S gives the Fréchet bounds in Section
+4.1. If their means sum to no more than one, the width is at most the
+smaller mean, which is at most one half. Otherwise it is one minus the
+larger mean, again at most one half. With both means equal to one half,
+a perfectly matched pair and a perfectly mismatched pair attain the two
+endpoints. Thus the worst-case width is exactly one half.</p>
+<p>Equality of the expectation of T implies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>𝔼</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>W</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><msub><mi>𝔼</mi><mi>Q</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>W</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>𝔼</mi><mi>Q</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>Z</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><msub><mi>𝔼</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>Z</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+(1+\varepsilon)(\mathbb E_P[W]-\mathbb E_Q[W])=\mathbb E_Q[Z]-\mathbb E_P[Z],
+</annotation></semantics></math></p>
+<p>so the absolute difference in expected W is at most 1/(1+ε). This
+bound is attained even with D identically one in both populations: the
+first has S=0 and Z=1, while the second has Z=0 and S=1 with probability
+1/(1+ε), and S=0 otherwise. The mean of T is one in both populations.
+The same construction witnesses the bound for T alone and {D,T};
+symmetry gives the same result for {S,T}.</p>
+<p>The resulting widths (including the normalization row) are</p>
+<table>
+<thead>
+<tr class="header">
+<th>Selected functions</th>
+<th style="text-align: right;">Worst-case width</th>
+<th style="text-align: right;">Width for ε=0.1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>None</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.0000</td>
+</tr>
+<tr class="even">
+<td>D alone or S alone</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.0000</td>
+</tr>
+<tr class="odd">
+<td>T alone</td>
+<td style="text-align: right;">1/(1+ε)</td>
+<td style="text-align: right;">0.9091</td>
+</tr>
+<tr class="even">
+<td>D and S</td>
+<td style="text-align: right;">1/2</td>
+<td style="text-align: right;">0.5000</td>
+</tr>
+<tr class="odd">
+<td>D and T, or S and T</td>
+<td style="text-align: right;">1/(1+ε)</td>
+<td style="text-align: right;">0.9091</td>
+</tr>
+</tbody>
+</table>
+<p>Greedy selection strictly prefers T at its first step and obtains no
+further reduction. Since ε&lt;1, the optimal pair is {D,S}.
+Therefore</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>J</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">y</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>ε</mi><mrow><mn>1</mn><mo>+</mo><mi>ε</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>J</mi><mo>*</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>J</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">y</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>J</mi><mo>*</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>ε</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>ε</mi></mrow></mfrac><mo>→</mo><mn>0</mn><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo>↓</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F(J_{\mathrm{greedy}})=\frac{\varepsilon}{1+\varepsilon},\qquad
+F(J^*)=\frac12,\qquad
+\frac{F(J_{\mathrm{greedy}})}{F(J^*)}=\frac{2\varepsilon}{1+\varepsilon}\longrightarrow0
+\quad (\varepsilon\downarrow0).
+</annotation></semantics></math></p>
+<p>Moreover, the marginal gain of adding S increases from zero at the
+empty set to one half after D has been selected, which violates
+submodularity. The sum of individual gains for the pair {D,S} is zero
+while their joint gain is positive; the corresponding submodularity
+ratio is zero. ∎</p>
+<p>For ε=0.1 the reduction is about 9.09 percentage points for greedy
+selection, compared with 50 percentage points for the optimal pair.
+Their ratio is about 18.18%. Appendix A cross-checks all 1,560,780 count
+vectors on a 22-case grid, using the integer-scaled metric 11DS+10Z; all
+seven widths agree with the analytic result. The computation is a finite
+synthetic check, not empirical evidence or a substitute for the
+population proof.</p>
+<p>The example models development and security readiness, and a
+hypothetical contemporaneous composite score that mixes true joint
+readiness with another binary activity variable Z of unrestricted
+dependence. It assumes that only the aggregates of the candidate
+measurements are accessible; the components of the composite are not
+separately observed. If a same-case joined metric W is feasible, it
+should also be included in the candidate set at its actual
+implementation and governance cost; observing W directly eliminates the
+identification width. We do not assume this score is available as a
+prospective predictor of a later outcome.</p>
+<p>For a budget of two equal-cost measurements, evaluating all
+affordable singletons and pairs is exact, requiring only a quadratic
+number of subset-width evaluations in the number of candidates. This
+does not guarantee optimality for a larger budget. Workflow
+restrictions, observation error, measurement cost, and distributional
+assumptions may alter the ranking or permit useful greedy heuristics.
+The result is specific to worst-case identification-width reduction; it
+is not a claim that information complementarity is a new phenomenon
+[16–18]. It also does not establish that better measurement changes
+incentives or improves actual outcomes.</p>
 <h2 id="process-constraints-may-eliminate-a-metric">5.4 Process
 constraints may eliminate a metric</h2>
 <p>Use 0/1 rather than ±1 notation for the three readiness variables D,
@@ -1000,7 +1144,10 @@ function determines whether all low-order marginals suffice under
 unrestricted action distributions. More generally, workflow restrictions
 and measurable functions determine identification through their row
 space. Sharp intervals and uniform approximation provide complementary
-criteria for evaluating candidate dashboards. A separate communication
+criteria for evaluating candidate dashboards. Because complementary
+measurements can make greedy selection arbitrarily inefficient in terms
+of width reduction, candidate bundles should be compared rather than
+screened solely by their individual gains. A separate communication
 model gives a lower bound on the resources needed to recover
 decision-relevant information. Aligned incentives do not by themselves
 solve a coordination problem.</p>
@@ -1066,11 +1213,26 @@ href="https://doi.org/10.1080/00029890.1965.11970533">DOI</a></p>
 <p>[15] Wolpert, D. H., &amp; Tumer, K. (2001). Optimal Payoff Functions
 for Members of Collectives. <em>Advances in Complex Systems</em>. <a
 href="https://doi.org/10.1142/S0219525901000188">DOI</a></p>
+<p>[16] Krause, A., &amp; Guestrin, C. (2005). Near-optimal Nonmyopic
+Value of Information in Graphical Models. <em>Proceedings of UAI
+2005</em>. <a
+href="https://www.cs.cmu.edu/~guestrin/Publications/UAI2005/uai2005.pdf">Author’s
+copy</a></p>
+<p>[17] Chen, Y., &amp; Waggoner, B. (2016). Informational Substitutes.
+<em>FOCS 2016</em>. <a href="https://arxiv.org/abs/1703.08636">Full
+version, arXiv:1703.08636 (2017)</a></p>
+<p>[18] Das, A., &amp; Kempe, D. (2018). Approximate Submodularity and
+its Applications: Subset Selection, Sparse Approximation and Dictionary
+Selection. <em>Journal of Machine Learning Research</em>, 19(3), 1–34.
+<a href="https://jmlr.org/papers/v19/16-534.html">Article</a></p>
 <h1 id="appendix-a.-reproducible-synthetic-enumeration">Appendix A.
 Reproducible synthetic enumeration</h1>
+<h2 id="a.1-original-binary-and-workflow-examples">A.1 Original binary
+and workflow examples</h2>
 <p>The following minimal Python program enumerates all eight binary
-profiles for Section 4.4 and verifies the identities in Section 5.4. It
-does not use empirical data.</p>
+profiles for Section 4.4 and verifies the identities in Section 5.4. A
+separate verification program checks Proposition 2a. Neither uses
+empirical data.</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> product, combinations</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> prod</span>
@@ -1096,6 +1258,20 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a hr
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> d<span class="op">*</span>s<span class="op">*</span>o <span class="op">==</span> s<span class="op">*</span>o</span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> o <span class="op">&lt;=</span> s <span class="op">&lt;=</span> d:</span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> d<span class="op">*</span>s<span class="op">*</span>o <span class="op">==</span> o</span></code></pre></div>
+<h2 id="a.2-exact-finite-grid-check-of-proposition-2a">A.2 Exact
+finite-grid check of Proposition 2a</h2>
+<p>Run the separate <a href="code/check_greedy.py">Python verification
+script</a> with Python 3 (standard library only):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> code/check_greedy.py</span></code></pre></div>
+<p>For ε=0.1, compute integer aggregates of D, S, and 11DS+10Z over 22
+cases. The exact enumeration groups every nonnegative eight-cell integer
+count vector summing to 22 by each subset of reported aggregates and
+maximizes the difference in the W count within each group. It checks
+C(29,7)=1,560,780 count vectors and the following exact widths, ordered
+as none, D, S, T, DS, DT, ST:</p>
+<pre class="text"><code>22/22, 22/22, 22/22, 20/22, 11/22, 20/22, 20/22</code></pre>
+<p>The finite-grid verification agrees with the population bounds in
+Proposition 2a.</p>
 <h1 id="appendix-b.-research-status">Appendix B. Research status</h1>
 <p>The examples can be reproduced without proprietary data. Future work
 includes a targeted novelty review, independent scrutiny of the proofs

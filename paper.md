@@ -1,6 +1,6 @@
 # Tensor Geometry of Organizational Coordination: Incentive Misalignment, Higher-Order Complementarity, and the Cost of Synchronization
 
-**Working paper v0.2** | December 29, 2026
+**Working paper v0.3** | December 30, 2026
 
 **Daisuke Sato** · Independent Researcher
 
@@ -10,7 +10,7 @@ Working paper (not peer-reviewed). Manuscript licensed under [CC BY 4.0](https:/
 
 # Abstract
 
-This paper proposes a finite mathematical framework for auditing organizational evaluation systems by separating three problems: misalignment between local incentives and organizational objectives, loss of information when joint outcomes are reduced to performance indicators, and the cost of synchronizing the information needed for collective decisions. We represent organizational value and the distribution of departmental actions as tensors. On the full binary state space, expected organizational value is identifiable from all marginal distributions of order at most k if and only if its Walsh expansion has degree at most k. When only selected indicators are available, sharp bounds on value follow from linear programming, and their worst-case width equals twice the best uniform approximation error of the value function by the observed indicators. Feasible workflow constraints can eliminate the need for additional metrics: an ordered approval process may render an apparently higher-order outcome identifiable from a single existing rate. We then model the organization as a weighted communication graph and derive an information-theoretic lower bound for error-free synchronization under a fixed-length protocol. Finally, we show why aligning unilateral incentives need not select the globally efficient outcome and propose a design and empirical evaluation procedure for joint metrics and information-sharing interventions, including AI-assisted coordination. The results are theoretical, and the examples are synthetic. The contribution is a diagnostic framework integrating established tools, not a new theorem of arithmetic tensor geometry.
+This paper proposes a finite mathematical framework for auditing organizational evaluation systems by separating three problems: misalignment between local incentives and organizational objectives, loss of information when joint outcomes are reduced to performance indicators, and the cost of synchronizing the information needed for collective decisions. We represent organizational value and the distribution of departmental actions as tensors. On the full binary state space, expected organizational value is identifiable from all marginal distributions of order at most k if and only if its Walsh expansion has degree at most k. When only selected indicators are available, sharp bounds on value follow from linear programming, and their worst-case width equals twice the best uniform approximation error of the value function by the observed indicators. An eight-state counterexample shows that sequential greedy metric selection can achieve an arbitrarily small fraction of the optimal worst-case width reduction, even with two equal-cost measurements. Feasible workflow constraints can eliminate the need for additional metrics: an ordered approval process may render an apparently higher-order outcome identifiable from a single existing rate. We then model the organization as a weighted communication graph and derive an information-theoretic lower bound for error-free synchronization under a fixed-length protocol. Finally, we show why aligning unilateral incentives need not select the globally efficient outcome and propose a design and empirical evaluation procedure for joint metrics and information-sharing interventions, including AI-assisted coordination. The results are theoretical, and the examples are synthetic. The contribution is a diagnostic framework integrating established tools, not a new theorem of arithmetic tensor geometry.
 
 **Keywords:** organizational economics; performance measurement; complementarity; partial identification; tensor representations; communication costs; organizational design; AI agents.
 
@@ -31,6 +31,8 @@ Holmström [1] examines moral hazard in teams, and Holmström and Milgrom [2] an
 Radner's team decision theory [4] and Garicano's model of knowledge organization [5] address distributed information and the costs of its acquisition and transmission. These studies motivate treating information availability separately from incentives. Network information theory [8] and function-computation cut-set bounds [11] provide established tools for reasoning about communication limits; our model has multiple departmental requirements and explicitly assumes a fixed communication schedule rather than claiming an extension of their capacity theorems.
 
 Our statistical formulation builds on Fourier analysis on the Boolean cube [12], the study of higher-order dependence in information geometry [6], and partial identification [13]. In particular, Hailperin [14] is a direct predecessor of sharp linear-programming bounds for probabilities of logical events. The low-order identification result below is an elementary consequence of the Walsh basis; the linear programs and their duality are standard mathematical tools. The baseline-subtracted payoff in Section 7 is a weighted potential game [7] related to the difference rewards studied by Wolpert and Tumer [15].
+
+Information selection and its complementarity have substantial precedents. Krause and Guestrin [16] show that information gain is not generally submodular and obtain guarantees under additional conditional-independence assumptions. Chen and Waggoner [17] study informational substitutes and complements in decision problems; Das and Kempe [18] quantify approximate submodularity and analyze greedy selection. Section 5.3 applies the complementarity issue to a different objective: reduction of worst-case partial-identification width given aggregate measurement functions, without assuming a specific prior distribution or expected decision utility. The counterexample does not establish the novelty of complementarity or greedy failure in general.
 
 The intended contribution is therefore not the discovery of a new Fourier, probability-bound, or network-coding theorem. It is the integration of the foregoing tools into a workflow-level audit: distinguish incentive misalignment from measurement ambiguity and coordination cost, determine which case-level joins are worth instrumenting under process constraints, and use the resulting diagnosis to design interventions. A systematic review is still needed to establish whether an equivalent integrated framework already exists.
 
@@ -250,6 +252,55 @@ This corollary provides a common scale for comparing dashboards and is not a new
 
 The constant row is always retained. The budget B and the costs d_j must be measured or agreed upon rather than selected to rationalize a particular dashboard. The resulting worst-case width and actual width answer different questions.
 
+### 5.3.1 Complementarity and failure of greedy metric selection
+
+A dashboard designer might select one metric at a time, choosing the affordable metric that yields the largest immediate decrease in worst-case identification width. Although the reduction is monotone under the addition of valid metrics, it is not necessarily submodular.
+
+**Proposition 2a (Failure of one-at-a-time selection).** Let all eight states of (D,S,Z) ∈ {0,1}³ be feasible, let W=DS, and let the three candidate measurement functions be D, S, and T=(1+ε)W+Z, where 0<ε<1. Each reports only its expectation and has unit cost. The constant row is always known, and at most two metrics can be selected. Define the reduction in worst-case width as
+
+```math
+F(J)=\overline B(M_\varnothing)-\overline B(M_J).
+```
+
+There is no positive uniform constant approximation guarantee for the reduction achieved by greedy selection maximizing the immediate marginal gain at each step.
+
+**Proof.** Without measurements, or with either D or S alone, the worst-case width is one. For D alone, set D=1 in both distributions and vary S between zero and one; the case of S alone is symmetric. Observing both D and S gives the Fréchet bounds in Section 4.1. If their means sum to no more than one, the width is at most the smaller mean, which is at most one half. Otherwise it is one minus the larger mean, again at most one half. With both means equal to one half, a perfectly matched pair and a perfectly mismatched pair attain the two endpoints. Thus the worst-case width is exactly one half.
+
+Equality of the expectation of T implies
+
+```math
+(1+\varepsilon)(\mathbb E_P[W]-\mathbb E_Q[W])=\mathbb E_Q[Z]-\mathbb E_P[Z],
+```
+
+so the absolute difference in expected W is at most 1/(1+ε). This bound is attained even with D identically one in both populations: the first has S=0 and Z=1, while the second has Z=0 and S=1 with probability 1/(1+ε), and S=0 otherwise. The mean of T is one in both populations. The same construction witnesses the bound for T alone and {D,T}; symmetry gives the same result for {S,T}.
+
+The resulting widths (including the normalization row) are
+
+| Selected functions | Worst-case width | Width for ε=0.1 |
+|---|---:|---:|
+| None | 1 | 1.0000 |
+| D alone or S alone | 1 | 1.0000 |
+| T alone | 1/(1+ε) | 0.9091 |
+| D and S | 1/2 | 0.5000 |
+| D and T, or S and T | 1/(1+ε) | 0.9091 |
+
+Greedy selection strictly prefers T at its first step and obtains no further reduction. Since ε<1, the optimal pair is {D,S}. Therefore
+
+```math
+F(J_{\mathrm{greedy}})=\frac{\varepsilon}{1+\varepsilon},\qquad
+F(J^*)=\frac12,\qquad
+\frac{F(J_{\mathrm{greedy}})}{F(J^*)}=\frac{2\varepsilon}{1+\varepsilon}\longrightarrow0
+\quad (\varepsilon\downarrow0).
+```
+
+Moreover, the marginal gain of adding S increases from zero at the empty set to one half after D has been selected, which violates submodularity. The sum of individual gains for the pair {D,S} is zero while their joint gain is positive; the corresponding submodularity ratio is zero. ∎
+
+For ε=0.1 the reduction is about 9.09 percentage points for greedy selection, compared with 50 percentage points for the optimal pair. Their ratio is about 18.18%. Appendix A cross-checks all 1,560,780 count vectors on a 22-case grid, using the integer-scaled metric 11DS+10Z; all seven widths agree with the analytic result. The computation is a finite synthetic check, not empirical evidence or a substitute for the population proof.
+
+The example models development and security readiness, and a hypothetical contemporaneous composite score that mixes true joint readiness with another binary activity variable Z of unrestricted dependence. It assumes that only the aggregates of the candidate measurements are accessible; the components of the composite are not separately observed. If a same-case joined metric W is feasible, it should also be included in the candidate set at its actual implementation and governance cost; observing W directly eliminates the identification width. We do not assume this score is available as a prospective predictor of a later outcome.
+
+For a budget of two equal-cost measurements, evaluating all affordable singletons and pairs is exact, requiring only a quadratic number of subset-width evaluations in the number of candidates. This does not guarantee optimality for a larger budget. Workflow restrictions, observation error, measurement cost, and distributional assumptions may alter the ranking or permit useful greedy heuristics. The result is specific to worst-case identification-width reduction; it is not a claim that information complementarity is a new phenomenon [16–18]. It also does not establish that better measurement changes incentives or improves actual outcomes.
+
 ## 5.4 Process constraints may eliminate a metric
 
 Use 0/1 rather than ±1 notation for the three readiness variables D, S, O, and set W=DSO. Readiness always refers to the same case and the same version at a specified time. Without workflow restrictions, the second-order marginals in Section 4.4 identify W only within [0,0.25]. The bounds are sharp: the two parity distributions attain them.
@@ -414,7 +465,7 @@ A systematic literature review and independent proof audit are needed before ass
 
 # 10. Conclusion
 
-A local KPI can be useful while remaining insufficient to identify collective value. In a finite binary model, the degree of the value function determines whether all low-order marginals suffice under unrestricted action distributions. More generally, workflow restrictions and measurable functions determine identification through their row space. Sharp intervals and uniform approximation provide complementary criteria for evaluating candidate dashboards. A separate communication model gives a lower bound on the resources needed to recover decision-relevant information. Aligned incentives do not by themselves solve a coordination problem.
+A local KPI can be useful while remaining insufficient to identify collective value. In a finite binary model, the degree of the value function determines whether all low-order marginals suffice under unrestricted action distributions. More generally, workflow restrictions and measurable functions determine identification through their row space. Sharp intervals and uniform approximation provide complementary criteria for evaluating candidate dashboards. Because complementary measurements can make greedy selection arbitrarily inefficient in terms of width reduction, candidate bundles should be compared rather than screened solely by their individual gains. A separate communication model gives a lower bound on the resources needed to recover decision-relevant information. Aligned incentives do not by themselves solve a coordination problem.
 
 The practical proposal is to audit the evaluation system rather than automatically add more metrics or blame individual workers: validate the joint process and its constraints, determine which outcomes the observed measures identify, locate misaligned incentives, and bound the attainable reduction in coordination cost. The framework provides explicit theoretical statements and falsifiable empirical hypotheses for this purpose.
 
@@ -450,9 +501,17 @@ The practical proposal is to audit the evaluation system rather than automatical
 
 [15] Wolpert, D. H., & Tumer, K. (2001). Optimal Payoff Functions for Members of Collectives. *Advances in Complex Systems*. [DOI](https://doi.org/10.1142/S0219525901000188)
 
+[16] Krause, A., & Guestrin, C. (2005). Near-optimal Nonmyopic Value of Information in Graphical Models. *Proceedings of UAI 2005*. [Author's copy](https://www.cs.cmu.edu/~guestrin/Publications/UAI2005/uai2005.pdf)
+
+[17] Chen, Y., & Waggoner, B. (2016). Informational Substitutes. *FOCS 2016*. [Full version, arXiv:1703.08636 (2017)](https://arxiv.org/abs/1703.08636)
+
+[18] Das, A., & Kempe, D. (2018). Approximate Submodularity and its Applications: Subset Selection, Sparse Approximation and Dictionary Selection. *Journal of Machine Learning Research*, 19(3), 1–34. [Article](https://jmlr.org/papers/v19/16-534.html)
+
 # Appendix A. Reproducible synthetic enumeration
 
-The following minimal Python program enumerates all eight binary profiles for Section 4.4 and verifies the identities in Section 5.4. It does not use empirical data.
+## A.1 Original binary and workflow examples
+
+The following minimal Python program enumerates all eight binary profiles for Section 4.4 and verifies the identities in Section 5.4. A separate verification program checks Proposition 2a. Neither uses empirical data.
 
 ```python
 from itertools import product, combinations
@@ -480,6 +539,22 @@ for d, s, o in binary:
     if o <= s <= d:
         assert d*s*o == o
 ```
+
+## A.2 Exact finite-grid check of Proposition 2a
+
+Run the separate [Python verification script](code/check_greedy.py) with Python 3 (standard library only):
+
+```sh
+python3 code/check_greedy.py
+```
+
+For ε=0.1, compute integer aggregates of D, S, and 11DS+10Z over 22 cases. The exact enumeration groups every nonnegative eight-cell integer count vector summing to 22 by each subset of reported aggregates and maximizes the difference in the W count within each group. It checks C(29,7)=1,560,780 count vectors and the following exact widths, ordered as none, D, S, T, DS, DT, ST:
+
+```text
+22/22, 22/22, 22/22, 20/22, 11/22, 20/22, 20/22
+```
+
+The finite-grid verification agrees with the population bounds in Proposition 2a.
 
 # Appendix B. Research status
 

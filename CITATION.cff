@@ -5,8 +5,8 @@ authors:
   - family-names: Sato
     given-names: Daisuke
     affiliation: "Independent Researcher"
-version: "0.2"
-date-released: 2026-12-29
+version: "0.3"
+date-released: 2026-12-30
 url: "https://eccyan.github.io/organizational-tensor-geometry/"
 repository-code: "https://github.com/eccyan/organizational-tensor-geometry"
 type: software
@@ -19,7 +19,7 @@ preferred-citation:
       given-names: Daisuke
       affiliation: "Independent Researcher"
   year: 2026
-  version: "0.2"
+  version: "0.3"
   url: "https://eccyan.github.io/organizational-tensor-geometry/"
   notes: "Working paper (not peer-reviewed), CC BY 4.0."
 
